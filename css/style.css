@@ -23,7 +23,11 @@ button, a { font: inherit; -webkit-tap-highlight-color: transparent; }
 a { color: var(--teal); }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--rose-dark); outline-offset: 4px; }
 .shell { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-.site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,248,240,.93); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+.bmc-support { position: sticky; top: 0; z-index: 20; min-height: 42px; display: flex; align-items: center; justify-content: center; padding: 5px 14px; background: var(--ink); color: var(--white); text-align: center; font: 600 .88rem/1.4 system-ui, sans-serif; }
+.bmc-support a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 4px 12px; border: 1px solid var(--gold); border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 800; text-decoration: underline; text-underline-offset: .15em; white-space: nowrap; }
+.bmc-support a:hover { background: var(--white); border-color: var(--white); }
+.bmc-support a:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.site-header { position: sticky; top: 42px; z-index: 10; background: rgba(255,248,240,.93); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
 .nav-wrap { width: min(var(--max), calc(100% - 40px)); min-height: 72px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
 .brand, .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 900; letter-spacing: -.035em; }
 .brand-star { display: grid; place-items: center; width: 36px; height: 36px; color: white; background: var(--rose); border-radius: 50%; font-size: 1.25rem; box-shadow: 0 6px 16px rgba(168,63,104,.22); }
