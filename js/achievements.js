@@ -53,7 +53,7 @@
       piece.className = "confetti";
       piece.style.left = `${Math.random() * 100}vw`;
       piece.style.top = "-18px";
-      piece.style.background = ["#ff3cac","#20e3ff","#9d4edd","#ffe66d"][i % 4];
+      piece.style.background = ["#b94a74","#2b747d","#76518e","#efc35e"][i % 4];
       piece.style.setProperty("--x", `${(Math.random() - .5) * 240}px`);
       piece.style.animationDelay = `${Math.random() * .25}s`;
       document.body.appendChild(piece);

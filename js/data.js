@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const palette = ["#ff3cac", "#20e3ff", "#9d4edd", "#ffe66d"];
+  const palette = ["#b94a74", "#2b747d", "#76518e", "#efc35e"];
   const particleCount = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 14;
   for (let i = 0; i < particleCount; i += 1) {
     const particle = document.createElement("span");
