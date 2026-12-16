@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080716">
+  <meta name="description" content="Steven Universe Hub: quizzes, bizarre adventures, escape games, fortunes, and fan-made Beach City chaos.">
+  <title>Steven Universe Hub</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+
+    <style id="bmc-support-style">
+      .bmc-support {
+        position: sticky; top: 0; z-index: 10000;
+        display: flex; justify-content: center; align-items: center; box-sizing: border-box;
+        width: 100%; height: 42px; margin: 0; padding: 0 1rem;
+        background: #172026; color: #fff; text-align: center;
+        font: 600 0.9rem/1.4 system-ui, sans-serif;
+      }
+      .bmc-support a {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 30px;
+        padding: 4px 12px; border: 1px solid #ffde85; border-radius: 999px;
+        background: #ffde85; color: #172026; font-weight: 700; text-decoration: underline;
+        text-underline-offset: 0.15em; white-space: nowrap;
+      }
+      .bmc-support a:hover { background: #fff; border-color: #fff; }
+      .bmc-support a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+      .site-header { top: 42px; }
+      .header { top: 42px; }
+    </style>
+</head>
+<body>
+  <div class="bmc-support"><a href="https://buymeacoffee.com/caliche" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a></div>
+
+  <a class="skip-link" href="#main">Skip to the chaos</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>Steven Universe Hub</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a aria-current="page" href="index.html">Home</a>
+        <a data-transition href="quiz.html">Quiz</a>
+        <a data-transition href="adventure.html">Adventures</a>
+        <a data-transition href="escape.html">Escape</a>
+        <a data-transition href="characters.html">Characters</a>
+        <a data-transition href="achievements.html">Achievements</a>
+        <a data-transition href="fortune.html">Fortune</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell">
+      <div class="hero-ring" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Welcome, valued digital resident</p>
+        <h1>The <span class="neon-text">Digital Beach City</span> Hub</h1>
+        <p class="lead">Personality tests, impossible quests, suspicious exits, and exactly zero legally binding guarantees.</p>
+        <div class="hero-actions">
+          <a class="btn btn-pink" data-transition href="quiz.html">Take the Personality Quiz</a>
+          <a class="btn btn-cyan" data-transition href="adventure.html">Generate an Adventure</a>
+          <a class="btn btn-purple" data-transition href="escape.html">Escape the Beach City</a>
+        </div>
+        <div class="steven-message" id="steven-message" aria-live="polite">Preparing your complimentary nonsense…</div>
+      </div>
+    </section>
+
+    <section class="section shell" aria-labelledby="attractions-title">
+      <div class="section-heading">
+        <p class="eyebrow">Today's attractions</p>
+        <h2 id="attractions-title">Choose your malfunction</h2>
+        <p class="lead">Every attraction is locally powered, privacy-friendly, and only mildly hostile to causality.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card feature-card"><span class="feature-icon">🎭</span><h3>Who are you, digitally?</h3><p>Fifteen carefully calibrated questions reveal your Beach City counterpart.</p><a class="btn btn-small btn-pink" data-transition href="quiz.html">Begin quiz</a></article>
+        <article class="card feature-card"><span class="feature-icon">🎲</span><h3>Adventure roulette</h3><p>Generate thousands of quests involving impossible objects and dubious rewards.</p><a class="btn btn-small btn-cyan" data-transition href="adventure.html">Spin reality</a></article>
+        <article class="card feature-card"><span class="feature-icon">🚪</span><h3>The alleged exit</h3><p>Navigate a branching story with 25+ scenes and several dramatically bad endings.</p><a class="btn btn-small btn-purple" data-transition href="escape.html">Start escaping</a></article>
+        <article class="card feature-card"><span class="feature-icon">🧩</span><h3>Character guide</h3><p>Compare chaos, optimism, sanity, mischief, and questionable survival odds.</p><a class="btn btn-small btn-ghost" data-transition href="characters.html">Meet the cast</a></article>
+        <article class="card feature-card"><span class="feature-icon">🏆</span><h3>Achievement cabinet</h3><p>Your victories, poor decisions, and hidden discoveries are saved in this browser.</p><a class="btn btn-small btn-ghost" data-transition href="achievements.html">View gallery</a></article>
+        <article class="card feature-card"><span class="feature-icon">🔮</span><h3>Daily fortune</h3><p>Receive one deterministic warning from the Beach City every calendar day.</p><a class="btn btn-small btn-ghost" data-transition href="fortune.html">Consult the orb</a></article>
+      </div>
+      <div class="stat-strip" aria-label="Site statistics">
+        <div class="stat"><strong data-count="15">0</strong><span>Quiz questions</span></div>
+        <div class="stat"><strong data-count="290304">0</strong><span>Possible adventures</span></div>
+        <div class="stat"><strong data-count="31">0</strong><span>Escape scenes</span></div>
+        <div class="stat"><strong data-count="11">0</strong><span>Achievements</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><p><strong>Unofficial fan project.</strong> Not affiliated with or endorsed by the creators or rights holders of The Amazing Digital Beach City.</p><p>No tracking. Progress stays in your browser.</p></div>
+</footer>
+  <script src="js/data.js"></script>
+  <script src="js/achievements.js"></script>
+  <script>
+    const message = document.querySelector("#steven-message");
+    let messageIndex = Math.floor(Math.random() * GEM_DATA.stevenMessages.length);
+    function rotateMessage() {
+      message.classList.add("glitching");
+      setTimeout(() => {
+        message.textContent = GEM_DATA.stevenMessages[messageIndex++ % GEM_DATA.stevenMessages.length];
+        message.classList.remove("glitching");
+      }, 220);
+    }
+    rotateMessage();
+    setInterval(rotateMessage, 6500);
+
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-count]").forEach((node) => {
+      const target = Number(node.dataset.count);
+      if (reduceMotion) { node.textContent = target.toLocaleString(); return; }
+      const started = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - started) / 1200, 1);
+        node.textContent = Math.floor(target * (1 - Math.pow(1 - progress, 3))).toLocaleString();
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script src="emoji-renderer.js"></script>
+</body>
+</html>

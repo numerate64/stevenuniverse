@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080716">
+  <meta name="description" content="Discover which Digital Beach City character matches your chaotic personality.">
+  <title>Character Quiz | Steven Universe Hub</title><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css">
+
+    <style id="bmc-support-style">
+      .bmc-support {
+        position: sticky; top: 0; z-index: 10000;
+        display: flex; justify-content: center; align-items: center; box-sizing: border-box;
+        width: 100%; height: 42px; margin: 0; padding: 0 1rem;
+        background: #172026; color: #fff; text-align: center;
+        font: 600 0.9rem/1.4 system-ui, sans-serif;
+      }
+      .bmc-support a {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 30px;
+        padding: 4px 12px; border: 1px solid #ffde85; border-radius: 999px;
+        background: #ffde85; color: #172026; font-weight: 700; text-decoration: underline;
+        text-underline-offset: 0.15em; white-space: nowrap;
+      }
+      .bmc-support a:hover { background: #fff; border-color: #fff; }
+      .bmc-support a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+      .site-header { top: 42px; }
+      .header { top: 42px; }
+    </style>
+</head>
+<body>
+  <div class="bmc-support"><a href="https://buymeacoffee.com/caliche" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a></div>
+
+  <a class="skip-link" href="#main">Skip to quiz</a>
+  <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>Steven Universe Hub</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a aria-current="page" href="quiz.html">Quiz</a><a data-transition href="adventure.html">Adventures</a><a data-transition href="escape.html">Escape</a><a data-transition href="characters.html">Characters</a><a data-transition href="achievements.html">Achievements</a><a data-transition href="fortune.html">Fortune</a></nav></div></header>
+  <main class="page-main shell" id="main">
+    <header class="page-header"><p class="eyebrow">Identity scan</p><h1>Which Digital Beach City Character Are You?</h1><p class="lead">Fifteen questions. Seven possible personalities. One unavoidable crisis of self.</p></header>
+    <section class="quiz-shell" id="quiz-app" aria-live="polite">
+      <div id="quiz-progress"><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="quiz-progress-fill"></div></div><div class="progress-label"><span id="quiz-progress-text">Question 1 of 15</span><span id="quiz-percent">0%</span></div></div>
+      <article class="card question-card" id="question-card"><p class="question-count" id="question-count"></p><h2 id="question-text">Calibrating personality destabilizer…</h2><div class="answers" id="answers"></div></article>
+      <article class="card hidden" id="result-card"><div class="result-layout"><div class="character-placeholder" id="result-image" role="img" aria-label="Character image placeholder"></div><div><p class="eyebrow">The machine has spoken</p><h2 id="result-name"></h2><p id="result-description"></p><div id="result-meters"></div></div></div><div class="button-row" style="margin-top:24px"><button class="btn btn-pink" id="share-result" type="button">Share Result Card</button><button class="btn btn-cyan" id="download-result" type="button">Download Card</button><button class="btn btn-ghost" id="retake-quiz" type="button">Retake Quiz</button></div><p id="share-status" role="status"></p></article>
+      <canvas class="hidden" id="share-canvas" width="1200" height="630"></canvas>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell"><p><strong>Unofficial fan project.</strong> Character names are used for fan commentary; artwork is represented by original placeholders.</p></div>
+</footer>
+  <script src="js/data.js"></script><script src="js/achievements.js"></script><script src="js/quiz.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script src="emoji-renderer.js"></script>
+</body>
+</html>
