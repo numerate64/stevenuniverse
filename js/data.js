@@ -1,194 +1,33 @@
-/* Shared content and small site-wide enhancements. */
+/* Original, fan-written content for a browser-only Steven Universe tribute. */
 window.GEM_DATA = {
+  storageKey: "littleHomeworldProgress-v1",
   characters: {
-    Steven: {
-      emoji: "🎪",
-      description: "Alert, anxious, and much braver than you feel. You notice every exit, every glitch, and every deeply suspicious smiling door.",
-      stats: { chaos: 68, optimism: 35, sanity: 42, mischief: 28, survival: 77 }
-    },
-    Amethyst: {
-      emoji: "🐇",
-      description: "A professional button-pusher with weaponized confidence. If the situation is already bad, you can always make it funnier.",
-      stats: { chaos: 94, optimism: 58, sanity: 66, mischief: 99, survival: 81 }
-    },
-    Garnet: {
-      emoji: "🧵",
-      description: "Warm, resilient, and determined to keep everyone together. Your coping strategy is kindness with a reinforced steel core.",
-      stats: { chaos: 34, optimism: 91, sanity: 72, mischief: 20, survival: 84 }
-    },
-    Peridot: {
-      emoji: "♚",
-      description: "Eccentric, unexpectedly insightful, and operating on a wavelength only the pillows understand. Confusion may be your superpower.",
-      stats: { chaos: 83, optimism: 49, sanity: 22, mischief: 41, survival: 69 }
-    },
-    Pearl: {
-      emoji: "🎭",
-      description: "Creative, sensitive, and emotionally honest even when the comedy mask is doing its absolute best. You feel everything in surround sound.",
-      stats: { chaos: 47, optimism: 44, sanity: 55, mischief: 24, survival: 62 }
-    },
-    Lapis: {
-      emoji: "🧩",
-      description: "Independent, direct, and thoroughly unimpressed by mandatory whimsy. You survive through boundaries, sarcasm, and detachable confidence.",
-      stats: { chaos: 71, optimism: 39, sanity: 78, mischief: 63, survival: 88 }
-    },
-    Connie: {
-      emoji: "🦷",
-      description: "A tireless ringmaster of ideas, spectacle, and avoidable danger. You call it chaos; you also call it Tuesday's itinerary.",
-      stats: { chaos: 100, optimism: 96, sanity: 31, mischief: 92, survival: 100 }
-    }
+    Steven: { gem: "Rose Quartz", mark: "✦", color: "#d8648b", description: "You lead with empathy. You look for the person beneath the problem, and you believe people can grow without pretending that hurt never happened.", traits: ["Empathy", "Hope", "Connection"] },
+    Garnet: { gem: "Ruby & Sapphire", mark: "◇", color: "#9c3e58", description: "You bring steadiness when the future feels uncertain. Your strength makes room for trust, patience, and choosing one another again.", traits: ["Resolve", "Trust", "Balance"] },
+    Amethyst: { gem: "Amethyst", mark: "✹", color: "#81558c", description: "You make room to be wonderfully, stubbornly yourself. Humor and honesty help you turn a rough day into a reason to keep going.", traits: ["Humor", "Freedom", "Heart"] },
+    Pearl: { gem: "Pearl", mark: "✧", color: "#548d97", description: "You notice the details others miss. You care deeply, make thoughtful plans, and keep discovering that your future belongs to you.", traits: ["Ingenuity", "Care", "Growth"] },
+    Connie: { gem: "Human", mark: "✺", color: "#be7751", description: "You meet uncertainty with curiosity and preparation. You know courage is not the absence of nerves—it is deciding what matters more.", traits: ["Courage", "Focus", "Friendship"] },
+    Peridot: { gem: "Peridot", mark: "▱", color: "#718b45", description: "You ask how things work, then imagine how they could work better. Curiosity helps you revise old assumptions and build something new.", traits: ["Curiosity", "Invention", "Change"] },
+    Lapis: { gem: "Lapis Lazuli", mark: "≈", color: "#438baf", description: "You know that boundaries matter. You take your time, tell the truth about what you need, and make your own way toward calmer water.", traits: ["Boundaries", "Honesty", "Healing"] }
   },
-
-  stevenMessages: [
-    "Today's safety briefing has been replaced by a kazoo solo!",
-    "Remember: every door is an opportunity, especially the ones labeled DO NOT OPEN!",
-    "I have hidden the exit somewhere completely fair and legally distinct!",
-    "Good news! The floor is only emotionally lava.",
-    "Your complimentary sense of dread is waiting at reception!",
-    "Please keep all hands, feet, and existential questions inside the Beach City!",
-    "If reality flickers, simply applaud until it feels confident again.",
-    "Today's adventure contains 40% more triangles than regulations permit.",
-    "No refunds, no respawns, and absolutely no feeding the furniture!",
-    "Smile! The moon is taking attendance."
+  notes: [
+    "You don’t have to be fearless to be brave. Sometimes bravery is asking for help.",
+    "There is no one right way to belong. Make room for the shape that feels like you.",
+    "A small kindness can be the part of someone’s day they remember.",
+    "Rest is not a reward you have to earn. Even the strongest people need a shore.",
+    "You can change your mind when you learn something new. That is its own kind of strength.",
+    "You are allowed to be a work in progress and still be loved right now."
   ],
-
-  loadingMessages: [
-    "Polishing the emergency confetti…",
-    "Negotiating with a sentient loading bar…",
-    "Rearranging reality into a less stable configuration…",
-    "Teaching the exit sign to lie convincingly…",
-    "Downloading one complimentary panic…",
-    "Asking the moon to stop being a stapler…"
-  ],
-
-  fortunes: [
-    "Today is an excellent day to avoid mysterious doors.",
-    "A purple rabbit may cause mild inconvenience.",
-    "Your greatest obstacle today will have googly eyes.",
-    "Trust the chess piece, but do not lend it your keys.",
-    "A beautiful opportunity will arrive disguised as a screaming teapot.",
-    "Beware of shortcuts offered by unusually confident furniture.",
-    "Your lucky number is undefined.",
-    "Someone will compliment your courage immediately before things get worse.",
-    "The moon has reviewed your application and requests more glitter.",
-    "You will discover a secret passage. It will lead to the gift shop.",
-    "Today, panic is optional but dramatically encouraged.",
-    "A small act of kindness will confuse the simulation.",
-    "The next red button you see is probably fine. Probably.",
-    "Your aura is buffering. Please remain whimsical.",
-    "Fortune favors the bold and occasionally the person hiding under the table.",
-    "An argument with a mannequin will end in a draw.",
-    "A door will close, a window will open, and both will start singing.",
-    "You are closer to the exit than yesterday, unless the hallway moved again.",
-    "Wear something cyan. The pixels respect confidence.",
-    "A suspiciously normal sandwich will test your judgment.",
-    "Your plans will succeed after one unnecessary musical number.",
-    "Do not accept legal advice from balloons.",
-    "A forgotten password will reveal a forgotten dimension.",
-    "The universe appreciates your patience and has awarded you seven coupons.",
-    "Today you will make a choice. Connie will narrate it inaccurately.",
-    "Beware the phrase 'totally safe.' It has never meant what it says.",
-    "Your inner chaos gremlin has excellent suggestions and terrible timing.",
-    "A glitch in your favor is still a glitch. Take the win.",
-    "Someone nearby is secretly three raccoons in a trench coat. Be polite.",
-    "The Beach City sees your potential and would like it back by Friday."
-  ],
-
-  adventureParts: {
-    locations: [
-      "the Glitch Swamp", "the Infinite Food Court", "the Upside-Down Big Top",
-      "the Hallway of Extremely Specific Doors", "the Pixelated Wild West",
-      "the Moon's Employee Break Room", "the Candy-Coated Catacombs",
-      "the Museum of Unfinished Thoughts", "the Backrooms Gift Shop",
-      "the Department of Lost Screams", "the Clockwork Aquarium",
-      "the Haunted Spreadsheet", "the Neon Pillow Fortress", "the Sock Dimension"
-    ],
-    objects: [
-      "twelve sentient donuts", "a briefcase full of rubber ducks", "the last normal chair",
-      "a cursed karaoke machine", "three emotionally unavailable spoons",
-      "a crown made of expired coupons", "an inflatable lawyer", "the emergency kazoo",
-      "a suspiciously powerful sandwich", "a tiny door with a larger door inside it",
-      "a jar of premium silence", "a disco ball that predicts taxes"
-    ],
-    enemies: [
-      "an army of judgmental mannequins", "the Tax Collector of Dreams",
-      "a forty-foot toddler made of static", "the Anti-Fun Compliance Squad",
-      "a polite but relentless vacuum cleaner", "the concept of Tuesday",
-      "a swarm of motivational posters", "your own reflection with better jokes",
-      "a dragon who only breathes confetti", "the undefeated champion of waiting rooms",
-      "a choir of legally distinct gremlins", "an enormous pair of dentures"
-    ],
-    goals: [
-      "before the moon turns into a stapler", "without saying the word 'adventure'",
-      "while walking backward and complimenting the scenery", "before the next commercial break",
-      "using only interpretive dance", "without waking the customer service gargoyle",
-      "before all the colors become beige", "while reality undergoes routine maintenance",
-      "without touching anything suspiciously red", "before the narrator loses interest",
-      "while wearing the ceremonial oven mitts", "before your free trial of gravity expires"
-    ],
-    rewards: [
-      "a coupon for one free existential question", "the Golden Participation Trophy",
-      "temporary ownership of the color blue", "a map that apologizes when it is wrong",
-      "three minutes of unsupervised free will", "an unlimited supply of pocket confetti",
-      "a key that opens something eventually", "the title of Assistant Regional Ringmaster",
-      "a perfectly ordinary sandwich", "one premium-quality memory of daylight",
-      "a tiny parade in your honor", "the right to press one button of your choosing"
-    ]
-  }
+  missions: [
+    { place: "THE BIG DONUT", title: "A little extra patience", copy: "A new neighbor is having a hard time ordering while the lunch rush builds. Give them the time and kindness you would want on a nervous day.", nudge: "Make space. The line can wait a minute." },
+    { place: "THE BOARDWALK", title: "The missing sketchbook", copy: "A kid left their sketchbook near the beach steps. Ask around, keep the pages dry, and return it without making a big deal of the search.", nudge: "Someone’s small world is inside those pages." },
+    { place: "FUNLAND", title: "One more turn", copy: "Your friend is embarrassed after losing at a game they usually win. Help turn the moment into a laugh you share—not a joke at their expense.", nudge: "Make the fun bigger than the score." },
+    { place: "THE BEACH", title: "High tide, mixed feelings", copy: "A friend wants company but not advice. Sit by the water together and let them decide when they’re ready to talk.", nudge: "Being there is something you can do." },
+    { place: "THE TEMPLE", title: "The tangled project", copy: "A group plan has become a mess of crossed wires. Listen to each person, name what is still working, and choose one small next step together.", nudge: "Teamwork starts with listening." },
+    { place: "BOARDWALK ARCADE", title: "A rematch with grace", copy: "You lost a game you care about. Congratulate the winner, notice one thing you learned, and decide whether you want another round.", nudge: "Your worth was never on the scoreboard." },
+    { place: "THE LIGHTHOUSE", title: "A quiet check-in", copy: "Someone who has been keeping to themself shows up at the overlook. Offer a hello and an open invitation without demanding an explanation.", nudge: "Let them choose how close to stand." },
+    { place: "TOWN SQUARE", title: "A different point of view", copy: "Two neighbors are talking past each other. Help each person feel heard before you look for a solution neither has considered yet.", nudge: "Understanding is not the same as agreeing." },
+    { place: "THE BEACH HOUSE", title: "Make room at the table", copy: "A guest seems unsure whether they belong. Invite them into the conversation, then make room for their answer to be quiet if they want.", nudge: "Welcome is an offer, not a demand." },
+    { place: "THE BOARDWALK", title: "The long way home", copy: "A friend had a difficult day and the walk home feels longer than usual. Let them pick the route and what to talk about—or not talk about.", nudge: "You don’t have to fix every feeling." }
+  ]
 };
-
-/* Shared navigation, particles, loading interstitial, and Konami-code easter egg. */
-document.addEventListener("DOMContentLoaded", () => {
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector(".site-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
-    });
-  }
-
-  const palette = ["#b94a74", "#2b747d", "#76518e", "#efc35e"];
-  const particleCount = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 14;
-  for (let i = 0; i < particleCount; i += 1) {
-    const particle = document.createElement("span");
-    particle.className = "particle";
-    const size = 4 + Math.random() * 10;
-    Object.assign(particle.style, {
-      left: `${Math.random() * 100}%`,
-      width: `${size}px`,
-      height: `${size}px`,
-      background: palette[i % palette.length],
-      animationDuration: `${12 + Math.random() * 18}s`,
-      animationDelay: `${-Math.random() * 20}s`
-    });
-    document.body.appendChild(particle);
-  }
-
-  const overlay = document.createElement("div");
-  overlay.className = "loading-overlay";
-  overlay.innerHTML = '<div class="loading-box"><div class="loading-spinner"></div><h2>Hold onto your polygons!</h2><p id="loading-message"></p></div>';
-  document.body.appendChild(overlay);
-
-  document.querySelectorAll('a[data-transition]').forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-      event.preventDefault();
-      overlay.querySelector("#loading-message").textContent =
-        GEM_DATA.loadingMessages[Math.floor(Math.random() * GEM_DATA.loadingMessages.length)];
-      overlay.classList.add("show");
-      setTimeout(() => { window.location.href = link.href; }, 360);
-    });
-  });
-
-  const code = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
-  let codeIndex = 0;
-  window.addEventListener("keydown", (event) => {
-    codeIndex = event.key === code[codeIndex] ? codeIndex + 1 : 0;
-    if (codeIndex === code.length) {
-      codeIndex = 0;
-      document.body.classList.add("glitching");
-      setTimeout(() => document.body.classList.remove("glitching"), 1000);
-      window.GemAchievements?.unlock("glitch_whisperer");
-    }
-  });
-});

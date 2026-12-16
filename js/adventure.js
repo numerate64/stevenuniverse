@@ -1,82 +1,40 @@
-/* Combinatorial adventure generator with typewriter output and saved favorites. */
-const output = document.querySelector("#adventure-text");
-const generateButton = document.querySelector("#generate");
-const copyButton = document.querySelector("#copy");
-const favoriteButton = document.querySelector("#favorite");
-const statusNode = document.querySelector("#adventure-status");
-const favoritesList = document.querySelector("#favorites-list");
-let currentAdventure = "";
-let typingTimer = 0;
-
-const randomItem = (items) => items[Math.floor(Math.random() * items.length)];
-
-function buildAdventure() {
-  const parts = GEM_DATA.adventureParts;
-  return `You must escort ${randomItem(parts.objects)} through ${randomItem(parts.locations)}, evade ${randomItem(parts.enemies)}, and finish ${randomItem(parts.goals)}. Your reward: ${randomItem(parts.rewards)}.`;
-}
-
-function typeAdventure(text) {
-  clearInterval(typingTimer);
-  output.textContent = "";
-  output.classList.add("cursor");
-  let index = 0;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) {
-    output.textContent = text;
-    output.classList.remove("cursor");
-    return;
-  }
-  typingTimer = setInterval(() => {
-    output.textContent += text[index++];
-    if (index >= text.length) {
-      clearInterval(typingTimer);
-      output.classList.remove("cursor");
-    }
-  }, 16);
-}
-
-function renderFavorites() {
-  const favorites = GemAchievements.state().favorites;
-  favoritesList.innerHTML = favorites.length ? favorites.map((text, index) => `
-    <article class="favorite-item"><p>${text}</p><button class="btn btn-small btn-danger" type="button" data-remove="${index}">Remove</button></article>
-  `).join("") : '<div class="card"><p>No favorites yet. The insurance company is relieved.</p></div>';
-  favoritesList.querySelectorAll("[data-remove]").forEach((button) => {
-    button.addEventListener("click", () => {
-      GemAchievements.update((state) => { state.favorites.splice(Number(button.dataset.remove), 1); });
-      renderFavorites();
-    });
+const missionData = GEM_DATA.missions;
+const place = document.querySelector("#mission-place");
+const title = document.querySelector("#mission-title");
+const copy = document.querySelector("#mission-copy");
+const nudge = document.querySelector("#mission-nudge");
+const status = document.querySelector("#mission-status");
+const saveButton = document.querySelector("#save-mission");
+const savedNode = document.querySelector("#saved-missions");
+let current = null;
+let lastIndex = -1;
+function getSaved() { try { return JSON.parse(localStorage.getItem(`${GEM_DATA.storageKey}:missions`) || "[]"); } catch { return []; } }
+function setSaved(items) { try { localStorage.setItem(`${GEM_DATA.storageKey}:missions`, JSON.stringify(items)); } catch {} }
+function renderSaved() {
+  const items = getSaved();
+  savedNode.replaceChildren();
+  if (!items.length) { const empty=document.createElement("p"); empty.className="empty-note"; empty.textContent="Your list is waiting for its first little adventure."; savedNode.append(empty); return; }
+  items.forEach((mission, i) => {
+    const card=document.createElement("article"); card.className="saved-mission";
+    const info=document.createElement("div"); const label=document.createElement("p"); label.className="gem-label"; label.textContent=mission.place;
+    const heading=document.createElement("h3"); heading.textContent=mission.title; const text=document.createElement("p"); text.textContent=mission.copy;
+    info.append(label, heading, text);
+    const remove=document.createElement("button"); remove.className="button button-remove"; remove.type="button"; remove.textContent="Remove"; remove.setAttribute("aria-label",`Remove saved mission: ${mission.title}`);
+    remove.addEventListener("click",()=>{ const next=getSaved(); next.splice(i,1); setSaved(next); renderSaved(); });
+    card.append(info, remove); savedNode.append(card);
   });
 }
-
-generateButton.addEventListener("click", () => {
-  currentAdventure = buildAdventure();
-  typeAdventure(currentAdventure);
-  copyButton.disabled = false;
-  favoriteButton.disabled = false;
-  const state = GemAchievements.update((saved) => { saved.stats.adventures += 1; });
-  GemAchievements.unlock("first_adventure");
-  if (state.stats.adventures >= 10) GemAchievements.unlock("chaos_agent");
-  statusNode.textContent = `Adventure #${state.stats.adventures.toLocaleString()} generated. Safety rating: decorative.`;
+document.querySelector("#new-mission").addEventListener("click", () => {
+  let next; do { next=Math.floor(Math.random()*missionData.length); } while (missionData.length>1 && next===lastIndex);
+  lastIndex=next; current=missionData[next];
+  place.textContent=current.place; title.textContent=current.title; copy.textContent=current.copy; nudge.textContent=current.nudge;
+  document.querySelector("#mission-index").textContent=`Mission ${next+1} · a small adventure`;
+  saveButton.disabled=false; status.textContent="Your next little mission is ready.";
 });
-
-copyButton.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(currentAdventure);
-    statusNode.textContent = "Adventure copied. Responsibility not included.";
-  } catch {
-    statusNode.textContent = "Clipboard access was blocked. Select the adventure text to copy it manually.";
-  }
+saveButton.addEventListener("click",()=>{
+  if(!current) return;
+  const items=getSaved();
+  if(items.some(item=>item.title===current.title)){status.textContent="This one is already in your saved list.";return;}
+  items.unshift(current); setSaved(items.slice(0,12)); renderSaved(); status.textContent="Saved on this device. Keep it close.";
 });
-
-favoriteButton.addEventListener("click", () => {
-  if (!currentAdventure) return;
-  const state = GemAchievements.update((saved) => {
-    if (!saved.favorites.includes(currentAdventure)) saved.favorites.unshift(currentAdventure);
-    saved.favorites = saved.favorites.slice(0, 30);
-  });
-  if (state.favorites.length >= 5) GemAchievements.unlock("collector");
-  statusNode.textContent = "Adventure secured in the local vault.";
-  renderFavorites();
-});
-
-renderFavorites();
+renderSaved();

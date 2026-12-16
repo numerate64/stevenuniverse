@@ -1,13 +1,20 @@
-# Steven Universe Hub
+# Little Homeworld — a Steven Universe fan project
 
-A responsive, browser-only fan experience inspired by *Steven Universe*. This unofficial fan project is not affiliated with or endorsed by the series creators or rights holders.
+An unofficial, browser-only fan-made site inspired by *Steven Universe*. It is not affiliated with or endorsed by the show’s creators or rights holders.
 
-Explore a character personality quiz, branching adventures, an interactive story, character profiles, daily fortunes, and a persistent achievement system. Progress is saved locally in your browser; no data is sent to a server.
+## What’s here
+
+- An original, fan-written guide to Steven, the Crystal Gems, and their friends
+- A ten-question, just-for-fun personality quiz with locally saved result
+- An original Beach City mission board focused on kindness, courage, and community; save up to 12 missions on this device
+- A small date-seeded note on the home page
+
+The design uses original CSS illustrations and color motifs; it does not reproduce show artwork. No accounts, analytics, APIs, or server-side storage are used. Quiz results and saved missions stay in the visitor’s browser, on that device.
 
 ## Run locally
 
-No packages or build tools are required. From the repository root, run `python3 -m http.server 8000` and open <http://localhost:8000/>.
+No packages or build tools are required. From this folder, run `python3 -m http.server 8000` and open <http://localhost:8000/>.
 
-## Deploy
+## GitHub Pages
 
-The site is static and its links are relative, so it can be published from the repository root using GitHub Pages.
+The site is static and uses relative links. Publish the `main` branch from the repository root.

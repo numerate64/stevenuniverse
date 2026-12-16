@@ -1,48 +1,16 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff4e9"><meta name="description" content="An interactive fan-made character guide with playful personality statistics."><title>Character Guide | Steven Universe Hub</title><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css?v=steven-colors-20261215">
-
-    <style id="bmc-support-style">
-      .bmc-support {
-        position: sticky; top: 0; z-index: 10000;
-        display: flex; justify-content: center; align-items: center; box-sizing: border-box;
-        width: 100%; height: 42px; margin: 0; padding: 0 1rem;
-        background: #392b3f; color: #fffaf6; text-align: center;
-        font: 600 0.9rem/1.4 system-ui, sans-serif;
-      }
-      .bmc-support a {
-        display: inline-flex; align-items: center; justify-content: center; min-height: 30px;
-        padding: 4px 12px; border: 1px solid #efc35e; border-radius: 999px;
-        background: #efc35e; color: #392b3f; font-weight: 700; text-decoration: underline;
-        text-underline-offset: 0.15em; white-space: nowrap;
-      }
-      .bmc-support a:hover { background: #fff; border-color: #fff; }
-      .bmc-support a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-      .site-header { top: 42px; }
-      .header { top: 42px; }
-    </style>
-</head>
-<body>
-  <div class="bmc-support"><a href="https://buymeacoffee.com/caliche" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a></div>
-
-  <a class="skip-link" href="#main">Skip to characters</a>
-  <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>Steven Universe Hub</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a data-transition href="quiz.html">Quiz</a><a data-transition href="adventure.html">Adventures</a><a data-transition href="escape.html">Escape</a><a aria-current="page" href="characters.html">Characters</a><a data-transition href="achievements.html">Achievements</a><a data-transition href="fortune.html">Fortune</a></nav></div></header>
-  <main class="page-main shell" id="main">
-    <header class="page-header"><p class="eyebrow">Know your neighbors</p><h1>Character Guide</h1><p class="lead">Expand each original profile card for completely unlicensed, scientifically questionable statistics.</p></header>
-    <section class="grid character-grid" id="character-grid" aria-label="Character profiles"></section>
-  </main>
-  <footer class="site-footer"><div class="shell"><p><strong>Unofficial fan project.</strong> No official art is used; all visuals are original interface elements and placeholders.</p></div>
-</footer>
-  <script src="js/data.js"></script><script src="js/achievements.js"></script>
-  <script>
-    const labels = { chaos:"Chaos", optimism:"Optimism", sanity:"Sanity", mischief:"Mischief", survival:"Survival Odds" };
-    document.querySelector("#character-grid").innerHTML = Object.entries(GEM_DATA.characters).map(([name, character]) => `
-      <details class="card character-card">
-        <summary class="character-summary"><span class="mini-avatar" aria-hidden="true">${character.emoji}</span><span><span class="eyebrow">Digital resident</span><strong>${name}</strong></span><span aria-hidden="true">＋</span></summary>
-        <div class="character-bio"><p>${character.description}</p><div class="stats-list">${Object.entries(character.stats).map(([key,value]) => `<div class="mini-stat"><span>${labels[key]}</span><span class="mini-bar"><span style="width:${value}%"></span></span><strong>${value}</strong></div>`).join("")}</div></div>
-      </details>`).join("");
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
-  <script src="emoji-renderer.js"></script>
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff5ec"><meta name="description" content="Meet Steven and the Crystal Gems in this unofficial Steven Universe fan-made character guide."><title>Meet the Crystal Gems — Little Homeworld</title><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css?v=crystalgems-1"></head>
+<body><header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-star" aria-hidden="true">✦</span><span>Little Homeworld</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a aria-current="page" href="characters.html">Crystal Gems</a><a href="quiz.html">Find Your Gem</a><a href="adventure.html">Beach City</a></nav></div></header>
+<main class="shell page-main"><header class="page-heading"><p class="eyebrow">A family by choice</p><h1>Meet the <span>Crystal Gems</span></h1><p class="lead">A small guide to some of the people who make this universe feel like home. These are fan-written character notes, not official bios.</p></header>
+<section class="character-grid" aria-label="Crystal Gems and friends">
+<article class="character-card"><div class="portrait portrait-steven"><span class="portrait-gem">✦</span><span class="portrait-name">Steven</span></div><div class="character-copy"><p class="gem-label">Rose Quartz · heart-led hero</p><h2>Steven Universe</h2><p>Curious, compassionate, and always looking for the person underneath the problem. Steven reminds the people around him that care can be brave.</p><div class="trait-row"><span>Empathy</span><span>Hope</span><span>Connection</span></div></div></article>
+<article class="character-card"><div class="portrait portrait-garnet"><span class="portrait-gem">◇</span><span class="portrait-name">Garnet</span></div><div class="character-copy"><p class="gem-label">Ruby & Sapphire · steady strength</p><h2>Garnet</h2><p>Grounded and quietly powerful, Garnet sees possibility in uncertainty. Her calm is not distance—it is trust in the people she loves.</p><div class="trait-row"><span>Resolve</span><span>Trust</span><span>Balance</span></div></div></article>
+<article class="character-card"><div class="portrait portrait-amethyst"><span class="portrait-gem">✹</span><span class="portrait-name">Amethyst</span></div><div class="character-copy"><p class="gem-label">Amethyst · unapologetic original</p><h2>Amethyst</h2><p>Funny, scrappy, and impossible to fit into anyone else’s mold. Amethyst makes room for joy, mess, and being fully yourself.</p><div class="trait-row"><span>Humor</span><span>Freedom</span><span>Heart</span></div></div></article>
+<article class="character-card"><div class="portrait portrait-pearl"><span class="portrait-gem">✧</span><span class="portrait-name">Pearl</span></div><div class="character-copy"><p class="gem-label">Pearl · devoted maker</p><h2>Pearl</h2><p>Precise, thoughtful, and resourceful, Pearl carries a lot of history. She keeps learning that she can make a life that belongs to her.</p><div class="trait-row"><span>Ingenuity</span><span>Dedication</span><span>Growth</span></div></div></article>
+<article class="character-card"><div class="portrait portrait-connie"><span class="portrait-gem">✺</span><span class="portrait-name">Connie</span></div><div class="character-copy"><p class="gem-label">Human · courageous learner</p><h2>Connie Maheswaran</h2><p>Disciplined, curious, and courageous on her own terms. Connie proves that preparation and a good friend can change what feels possible.</p><div class="trait-row"><span>Courage</span><span>Focus</span><span>Friendship</span></div></div></article>
+<article class="character-card"><div class="portrait portrait-peridot"><span class="portrait-gem">▱</span><span class="portrait-name">Peridot</span></div><div class="character-copy"><p class="gem-label">Peridot · curious tinkerer</p><h2>Peridot</h2><p>Inventive, outspoken, and delighted by the details. Peridot’s journey is a reminder that changing your mind can open a whole new world.</p><div class="trait-row"><span>Curiosity</span><span>Invention</span><span>Change</span></div></div></article>
+<article class="character-card"><div class="portrait portrait-lapis"><span class="portrait-gem">≈</span><span class="portrait-name">Lapis Lazuli</span></div><div class="character-copy"><p class="gem-label">Lapis Lazuli · finding her own shore</p><h2>Lapis Lazuli</h2><p>Guarded but deeply feeling, Lapis needs space to decide what safety means to her. Her path forward is her own, taken one step at a time.</p><div class="trait-row"><span>Boundaries</span><span>Honesty</span><span>Healing</span></div></div></article>
+<article class="character-card character-invite"><div class="invite-art" aria-hidden="true">✦</div><div class="character-copy"><p class="gem-label">Your turn</p><h2>There’s room for you, too.</h2><p>The Crystal Gems aren’t a test you have to pass. Find the qualities that feel like you, then make them your own.</p><a class="button button-primary" href="quiz.html">Find your gem <span aria-hidden="true">→</span></a></div></article>
+</section></main>
+<footer class="site-footer"><div class="shell"><a class="footer-brand" href="index.html">Little Homeworld <span>✦</span></a><p>Unofficial fan-made character notes. Not affiliated with or endorsed by the show’s creators or rights holders.</p><p>Original descriptions and CSS artwork; no character images are reproduced here.</p></div></footer><script src="js/app.js"></script></body></html>
